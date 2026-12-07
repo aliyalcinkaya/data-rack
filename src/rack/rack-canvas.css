@@ -1,0 +1,48 @@
+/*
+ * Every card carries both handles so the layout can wire edges left-to-right.
+ * The dots themselves are noise — hiding them keeps the connection point on
+ * the card border, which is exactly where the arrowhead should land.
+ */
+.data-graph-flow .react-flow__handle {
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+/* Lane backgrounds are decoration; clicks belong to the pane behind them so
+   clicking empty canvas still clears the focus. */
+.data-graph-flow .react-flow__node-lane {
+  pointer-events: none;
+}
+
+/*
+ * Dimmed cards must not swallow hover: with focus locked on one card, moving
+ * the pointer across a faded neighbour should not re-anchor the highlight.
+ */
+.data-graph-flow .react-flow__node-asset {
+  cursor: pointer;
+}
+
+/*
+ * React Flow paints the minimap on a hard-coded white surface. `--card` is
+ * already a full color value here (not an HSL triple), so `hsl(var(--card))`
+ * is invalid CSS and silently drops — the minimap stayed hard-coded white in
+ * dark mode until this used the variable directly, same as `--border` below.
+ */
+.data-graph-flow .react-flow__minimap {
+  background-color: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+/* Rack-view floor (see the Background layers in data-graph-canvas.tsx). */
+.data-graph-flow {
+  --rack-floor: #f3f3f5;
+  --rack-floor-hole: #d6d6db;
+  --rack-floor-seam: #e2e2e7;
+}
+
+.dark .data-graph-flow {
+  --rack-floor: #141417;
+  --rack-floor-hole: #2a2a30;
+  --rack-floor-seam: #232328;
+}

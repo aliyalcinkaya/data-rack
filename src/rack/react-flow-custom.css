@@ -1,0 +1,96 @@
+/*
+ * Custom styles for React Flow handles - circle dot style.
+ *
+ * Every color below reads a theme variable directly (`var(--card)`), not
+ * wrapped in `hsl()` — this app's theme tokens (styles/shadcn-ui.css) are
+ * already full color values, not HSL triples, so `hsl(var(--card))` is
+ * invalid CSS that silently drops. That previously left every element here
+ * on its hard-coded fallback in dark mode.
+ */
+.react-flow__handle {
+  width: 12px !important;
+  height: 12px !important;
+  border-radius: 50% !important;
+  background-color: var(--card) !important;
+  border: 2px solid var(--border) !important;
+  transition: all 0.15s ease;
+}
+
+.react-flow__handle:hover {
+  border-color: var(--primary) !important;
+  transform: scale(1.2);
+}
+
+/* Ensure handles are positioned correctly */
+.react-flow__handle.react-flow__handle-right {
+  right: -6px !important;
+}
+
+.react-flow__handle.react-flow__handle-left {
+  left: -6px !important;
+}
+
+/* Status dot ping animation */
+@keyframes status-ping {
+  0% {
+    transform: scale(1);
+    opacity: 0.45;
+  }
+  75%,
+  100% {
+    transform: scale(2);
+    opacity: 0;
+  }
+}
+
+.status-ping {
+  animation: status-ping 1.5s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+/* Animated edge for running/syncing status */
+@keyframes edge-flow {
+  from {
+    stroke-dashoffset: 24;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.animated-edge path {
+  stroke-dasharray: 6 6;
+  animation: edge-flow 0.5s linear infinite;
+}
+
+/* Ensure solid lines for non-animated edges */
+.react-flow__edge:not(.animated-edge) path {
+  stroke-dasharray: none;
+}
+
+/* React Flow Controls - Dark mode support */
+.react-flow__controls {
+  background-color: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1);
+}
+
+.react-flow__controls-button {
+  background-color: var(--card);
+  border: none;
+  border-bottom: 1px solid var(--border);
+  color: var(--muted-foreground);
+  fill: var(--muted-foreground);
+}
+
+.react-flow__controls-button:hover {
+  background-color: var(--accent);
+}
+
+.react-flow__controls-button:last-child {
+  border-bottom: none;
+}
+
+.react-flow__controls-button svg {
+  fill: currentColor;
+}
