@@ -1,6 +1,6 @@
 # data-rack
 
-The **Rack view** of a data pipeline, taken from Vendo's Data → Overview page
+The **Rack view** of a data pipeline, extracted from [Vendo](https://vendodata.com)'s Data → Overview page
 as a standalone React component. Sources, models, functions and destinations
 are drawn as server cabinets; each node is a 1U unit with a status LED, and
 the dependencies between nodes are patch cables routed through a cable tray.
@@ -96,3 +96,7 @@ demo/                   demo app, sample data and platform logos
 
 Platform logos in `demo/public/icons` belong to their respective owners and
 are included only to make the demo look realistic.
+
+## About
+
+Built by [Ali Yalcin Kaya](https://aliyalcinkaya.com) and the [Vendo](https://vendodata.com) team. Explore more libraries on the [Vendo Open Source hub](https://vendodata.com/open-source).
